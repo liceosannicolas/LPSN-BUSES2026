@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bus-01",
+    "nombre": "🚌 Bus 01",
+    "recorrido": "(por definir)",
+    "zonas": [
+      "Chillán Centro",
+      "Lantaño / Parque Lantaño"
+    ],
+    "cupo": 45
+  },
+  {
+    "id": "bus-02",
+    "nombre": "🚌 Bus 02",
+    "recorrido": "(por definir)",
+    "zonas": [
+      "Cato / Camino a Cato",
+      "San Nicolás"
+    ],
+    "cupo": 45
+  }
+]

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía — Transporte Escolar</title>
+  <link rel="icon" href="../assets/img/logo.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="container">
+    <div class="hero">
+      <h1>📘 Guía rápida</h1>
+      <p class="small">Versión inicial (MVP) — lista para GitHub Pages.</p>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="grid">
+      <div class="card" style="grid-column: span 12;">
+        <h3>1) Seguridad de datos</h3>
+        <p>La plataforma funciona 100% en el navegador. Los datos importados se guardan en <strong>localStorage</strong> del equipo que los usa. Si el repositorio es público, evita subir archivos con datos reales (nombres, RUN, direcciones). Recomendación: usar repositorio privado o ejecutar en red interna.</p>
+      </div>
+
+      <div class="card" style="grid-column: span 12;">
+        <h3>2) Flujo de trabajo recomendado</h3>
+        <p><strong>Importar Excel</strong> → <strong>Definir Zonas</strong> → <strong>Crear Buses</strong> → <strong>Autoasignar</strong> (opcional) → <strong>Revisar manual</strong> → <strong>Exportar Excel</strong>.</p>
+      </div>
+
+      <div class="card" style="grid-column: span 12;">
+        <h3>3) Usuarios (digitadores)</h3>
+        <p>Usuarios preconfigurados: belenacuna@liceosannicolas.cl, franciscopinto@liceosannicolas.cl, echeverri@liceosannicolas.cl. Clave: <strong>Buses2026</strong>.</p>
+        <p class="small">El Admin (Francisco) puede agregar usuarios adicionales en el panel (se guardan localmente en ese PC).</p>
+      </div>
+
+      <div class="card" style="grid-column: span 12;">
+        <h3>4) Importación desde tu Excel</h3>
+        <p>El importador está preparado para tu archivo con hojas <strong>formulario</strong> y <strong>datos</strong>, y hace el cruce por correo para obtener RUN y curso.</p>
+        <p>Si cambia el formato del Excel en 2026, se puede ajustar la lógica en <span class="tag">assets/js/pages_dashboard.js</span>.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module" src="../assets/js/layout.js"></script>
+</body>
+</html>

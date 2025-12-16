@@ -1,0 +1,44 @@
+[
+  {
+    "id": "z-chillan-centro",
+    "nombre": "Chillán Centro",
+    "patrones": [
+      "chillán centro",
+      "centro",
+      "plaza",
+      "paseo"
+    ]
+  },
+  {
+    "id": "z-cato",
+    "nombre": "Cato / Camino a Cato",
+    "patrones": [
+      "cato",
+      "camino a cato",
+      "km"
+    ]
+  },
+  {
+    "id": "z-san-nicolas",
+    "nombre": "San Nicolás",
+    "patrones": [
+      "san nicolás",
+      "san nicolas"
+    ]
+  },
+  {
+    "id": "z-lantano",
+    "nombre": "Lantaño / Parque Lantaño",
+    "patrones": [
+      "lantaño",
+      "lantano",
+      "parque lantaño",
+      "parque lantano"
+    ]
+  },
+  {
+    "id": "z-otros",
+    "nombre": "Otros / Por definir",
+    "patrones": []
+  }
+]

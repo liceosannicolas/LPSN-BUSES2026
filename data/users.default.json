@@ -1,0 +1,26 @@
+[
+  {
+    "email": "belenacuna@liceosannicolas.cl",
+    "password": "Buses2026",
+    "role": "digitador",
+    "name": "Belén"
+  },
+  {
+    "email": "franciscopinto@liceosannicolas.cl",
+    "password": "Buses2026",
+    "role": "admin",
+    "name": "Francisco"
+  },
+  {
+    "email": "echeverri@liceosannicolas.cl",
+    "password": "Buses2026",
+    "role": "digitador",
+    "name": "Echeverri"
+  },
+  {
+    "email": "demo@demo.cl",
+    "password": "demo",
+    "role": "demo",
+    "name": "Demo"
+  }
+]

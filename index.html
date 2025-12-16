@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transporte Escolar — Gestión</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/img/logo.svg">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="container">
+    <section class="hero">
+      <h1>🚌 Transporte Escolar — Asignación por zona</h1>
+      <p>Plataforma local (GitHub Pages) para importar nómina desde Excel, administrar buses y zonas, asignar bus por estudiante y exportar un Excel con las asignaciones.</p>
+
+      <div class="actions">
+        <button class="btn primary" onclick="location.href='./app/login.html'">🔐 Ingresar al panel</button>
+        <button class="btn" onclick="location.href='./docs/README.html'">📘 Guía rápida</button>
+        <button class="btn" onclick="location.href='./tools/importer.html'">🧰 Importador/Convertidor Excel</button>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="notice danger">
+        Importante: si cargas nóminas reales con nombres/direcciones, <strong>NO publiques</strong> estos datos en un repositorio público. Usa un repositorio privado o ejecuta el sitio en red interna.
+      </div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🧾 Importar base de datos</h3>
+        <p>Carga el Excel original para crear la base local de estudiantes (se guarda en tu navegador).</p>
+        <div class="meta"><span class="tag">Excel (XLSX)</span><span class="tag">Sin servidor</span></div>
+      </div>
+      <div class="card">
+        <h3>🗺️ Zonas inteligentes</h3>
+        <p>Define zonas y patrones (palabras clave) para clasificar domicilios. Esto ayuda a sugerir buses automáticamente.</p>
+        <div class="meta"><span class="tag">Patrones</span><span class="tag">Editable</span></div>
+      </div>
+      <div class="card">
+        <h3>📤 Exportar asignaciones</h3>
+        <p>Genera un Excel con el bus asignado a cada estudiante, más una hoja con el catálogo de buses.</p>
+        <div class="meta"><span class="tag">XLSX</span><span class="tag">1 clic</span></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script type="module" src="./assets/js/layout.js"></script>
+</body>
+</html>

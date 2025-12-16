@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Importador Excel — Transporte Escolar</title>
+  <link rel="icon" href="../assets/img/logo.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="container">
+    <div class="hero">
+      <h1>🧰 Importador/Convertidor Excel</h1>
+      <p>Este módulo permite cargar el Excel y generar un JSON descargable (opcional) o enviarlo directo al Panel (guardado local).</p>
+      <div class="actions">
+        <label class="btn primary">
+          📥 Seleccionar Excel (XLSX)
+          <input id="file" type="file" accept=".xlsx,.xls" style="display:none">
+        </label>
+        <button class="btn" id="btnDownload" disabled>⬇️ Descargar students.json</button>
+        <button class="btn" id="btnSend" disabled>🚀 Enviar al panel</button>
+      </div>
+      <div class="spacer"></div>
+      <div id="status" class="notice">Esperando archivo…</div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="section-title">
+      <h2>📋 Vista previa (primeros 20)</h2>
+      <div class="small">No se sube a internet; todo ocurre en tu navegador.</div>
+    </div>
+    <table class="table" id="preview">
+      <thead>
+        <tr>
+          <th>Email</th><th>RUN</th><th>Nombre</th><th>Curso</th><th>Domicilio</th><th>Comuna</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.19.3/dist/xlsx.full.min.js"></script>
+  <script type="module">
+    import "../assets/js/app.js";
+    import { Storage } from "../assets/js/storage.js";
+
+    const elFile = document.querySelector("#file");
+    const elStatus = document.querySelector("#status");
+    const elDownload = document.querySelector("#btnDownload");
+    const elSend = document.querySelector("#btnSend");
+    const tbody = document.querySelector("#preview tbody");
+
+    const KEY_STUDENTS = "te-students";
+
+    function normEmail(x){ return String(x||"").trim().toLowerCase(); }
+
+    function parseWorkbook(wb){
+      const sheetNames = wb.SheetNames || [];
+      const getSheetJson = (name) => {
+        const ws = wb.Sheets[name];
+        if(!ws) return null;
+        return XLSX.utils.sheet_to_json(ws, { defval:"" });
+      };
+
+      const datos = getSheetJson("datos");
+      const formulario = getSheetJson("formulario");
+
+      // If we have the expected structure, do the merge (email is key)
+      if(Array.isArray(datos) && Array.isArray(formulario)){
+        const mapDatos = new Map();
+        for(const r of datos){
+          const email = normEmail(r["Correos Institucionales"] || r["Correo"] || r["email"]);
+          if(!email) continue;
+          mapDatos.set(email, {
+            RUN: String(r["RUN"]||"").trim(),
+            Nombre: String(r["Nombre Completo"]||"").trim(),
+            Curso: String(r["CURSO 2025"]||"").trim()
+          });
+        }
+
+        const bestByEmail = new Map();
+        for(const r of formulario){
+          const email = normEmail(r["Dirección de correo electrónico"] || r["Dirección de correo electronico"] || r["email"]);
+          if(!email) continue;
+
+          const ts = r["Marca temporal"] ? new Date(r["Marca temporal"]).getTime() : 0;
+          const prev = bestByEmail.get(email);
+          if(prev && prev._ts >= ts) continue;
+
+          const nombreForm = `${r["Nombres del Estudiante"]||""} ${r["Apellido Paterno"]||""} ${r["Apellido Materno"]||""}`.replace(/\s+/g," ").trim();
+          const dom = String(r["Domicilio estudiante "]||r["Domicilio estudiante"]||"").trim();
+          const comuna = String(r["Comuna de residencia"]||"").trim();
+
+          const d = mapDatos.get(email) || {};
+          const nombre = (d.Nombre && d.Nombre.length>0) ? d.Nombre : nombreForm;
+
+          bestByEmail.set(email, {
+            email,
+            run: d.RUN || "",
+            nombre,
+            curso_2025: d.Curso || "",
+            domicilio: dom,
+            comuna,
+            zona: "",
+            bus_id: "",
+            bus_nombre: "",
+            recorrido: "",
+            asignado_por: "",
+            asignado_en: "",
+            _ts: ts
+          });
+        }
+
+        const list = Array.from(bestByEmail.values()).map(x => {
+          const { _ts, ...rest } = x;
+          return rest;
+        });
+
+        return list.sort((a,b)=> a.nombre.localeCompare(b.nombre));
+      }
+
+      // Fallback: first sheet
+      if(sheetNames.length){
+        const ws = wb.Sheets[sheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws, { defval:"" });
+        return rows.map(r => ({
+          email: normEmail(r.email || r.Email || r.Correo || r["Correo institucional"] || ""),
+          run: String(r.run || r.RUN || r.RUT || "").trim(),
+          nombre: String(r.nombre || r.Nombre || r["Nombre Completo"] || "").trim(),
+          curso_2025: String(r.curso || r["Curso"] || "").trim(),
+          domicilio: String(r.domicilio || r["Domicilio"] || "").trim(),
+          comuna: String(r.comuna || r["Comuna"] || "").trim(),
+          zona:"",
+          bus_id:"",
+          bus_nombre:"",
+          recorrido:"",
+          asignado_por:"",
+          asignado_en:""
+        })).filter(x=>x.email || x.nombre);
+      }
+
+      return [];
+    }
+
+    function renderPreview(list){
+      tbody.innerHTML = "";
+      list.slice(0,20).forEach(s=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${s.email||""}</td>
+          <td>${s.run||""}</td>
+          <td>${s.nombre||""}</td>
+          <td>${s.curso_2025||""}</td>
+          <td>${s.domicilio||""}</td>
+          <td>${s.comuna||""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function downloadJSON(list){
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type:"application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "students.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 500);
+    }
+
+    let current = [];
+
+    elFile.addEventListener("change", async () => {
+      const file = elFile.files?.[0];
+      if(!file) return;
+      elStatus.textContent = "Procesando Excel…";
+      try{
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type:"array" });
+        current = parseWorkbook(wb);
+        elStatus.textContent = `Listo. Estudiantes cargados: ${current.length}.`;
+        renderPreview(current);
+        elDownload.disabled = current.length === 0;
+        elSend.disabled = current.length === 0;
+      }catch(e){
+        console.error(e);
+        elStatus.textContent = "Error: no se pudo leer el Excel. Revisa el archivo.";
+      }
+    });
+
+    elDownload.addEventListener("click", ()=> downloadJSON(current));
+    elSend.addEventListener("click", ()=>{
+      Storage.set(KEY_STUDENTS, current);
+      elStatus.textContent = "Enviado al panel (guardado local). Ahora puedes ingresar al Panel y continuar.";
+      setTimeout(()=>location.href="../app/login.html", 600);
+    });
+
+      </script>
+  <script type="module" src="../assets/js/layout.js"></script>
+</body>
+</html>

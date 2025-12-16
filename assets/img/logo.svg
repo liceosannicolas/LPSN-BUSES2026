@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#6ee7ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="18" rx="28" ry="28" width="104" height="104" fill="url(#g)" opacity="0.9"/>
+  <path d="M43 78h42c9 0 16 7 16 16v8H43v-24z" fill="#0b1020" opacity="0.9"/>
+  <path d="M40 58h62c5 0 9 4 9 9v11H40V58z" fill="#0b1020" opacity="0.75"/>
+  <circle cx="60" cy="106" r="9" fill="#0b1020"/>
+  <circle cx="98" cy="106" r="9" fill="#0b1020"/>
+  <text x="140" y="62" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#e5e7eb">Transporte Escolar</text>
+  <text x="140" y="96" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#94a3b8">Gestión de buses • Asignación por zona • Exportación Excel</text>
+</svg>

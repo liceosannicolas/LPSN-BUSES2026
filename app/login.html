@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — Transporte Escolar</title>
+  <link rel="icon" href="../assets/img/logo.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="container">
+    <div class="hero">
+      <h1>🔐 Acceso de Digitadores</h1>
+      <p>Ingresa con tu correo institucional y la clave definida para el equipo de digitación.</p>
+
+      <div class="spacer"></div>
+
+      <div class="grid">
+        <div class="card" style="grid-column: span 6;">
+          <h3>👤 Iniciar sesión</h3>
+          <div class="spacer"></div>
+          <label class="small">Correo</label>
+          <input class="input" id="email" placeholder="correo@liceosannicolas.cl">
+          <div class="spacer"></div>
+          <label class="small">Clave</label>
+          <input class="input" id="pass" type="password" placeholder="••••••••">
+          <div class="spacer"></div>
+          <button class="btn primary" id="btnLogin">✅ Entrar al panel</button>
+          <div class="spacer"></div>
+          <div id="msg" class="small"></div>
+        </div>
+
+        <div class="card" style="grid-column: span 6;">
+          <h3>🧭 Sugerencia de uso</h3>
+          <p>Primero importa la nómina (Excel) en <strong>🧰 Importador</strong> y luego asigna buses en el panel.</p>
+          <div class="meta">
+            <span class="tag">🧰 tools/importer.html</span>
+            <span class="tag">🧑‍🎓 Asignación</span>
+            <span class="tag">📤 Exportar Excel</span>
+          </div>
+          <div class="spacer"></div>
+          <a class="btn" href="../tools/importer.html">🧰 Abrir Importador</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script type="module">
+    import "../assets/js/app.js";
+    import "../assets/js/layout.js";
+    import { login } from "../assets/js/auth.js";
+
+    const email = document.querySelector("#email");
+    const pass = document.querySelector("#pass");
+    const msg = document.querySelector("#msg");
+
+    document.querySelector("#btnLogin").addEventListener("click", async () => {
+      msg.textContent = "Validando…";
+      const r = await login(email.value, pass.value);
+      if(!r.ok){
+        msg.textContent = "❌ " + r.error;
+        return;
+      }
+      msg.textContent = "✅ OK. Redirigiendo…";
+      setTimeout(()=> location.href="./dashboard.html", 400);
+    });
+  </script>
+</body>
+</html>

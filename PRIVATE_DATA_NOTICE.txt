@@ -1,0 +1,12 @@
+IMPORTANTE (privacidad)
+-----------------------
+En este ZIP se incluyó un archivo llamado:
+
+- private_students_from_excel.json
+
+Contiene datos extraídos desde tu Excel adjunto. NO lo subas a un repositorio público.
+El sitio está diseñado para que la nómina se importe directamente desde Excel en el navegador.
+
+Recomendación:
+- Mantén un repo PRIVADO, o
+- Elimina este archivo antes de publicar, y usa importación local.

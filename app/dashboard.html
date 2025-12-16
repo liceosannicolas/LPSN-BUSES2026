@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel — Transporte Escolar</title>
+  <link rel="icon" href="../assets/img/logo.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="container">
+    <section class="hero">
+      <h1>🏠 Panel de Gestión</h1>
+      <p>Importa nómina, administra buses y zonas, asigna y exporta. Todo se guarda localmente en el navegador del equipo.</p>
+      <div class="spacer"></div>
+
+      <div class="kpi" id="kpis">
+        <div class="k"><div class="label">Estudiantes</div><div class="val" id="kStudents">0</div></div>
+        <div class="k"><div class="label">Asignados</div><div class="val" id="kAssigned">0</div></div>
+        <div class="k"><div class="label">Buses</div><div class="val" id="kBuses">0</div></div>
+        <div class="k"><div class="label">Zonas</div><div class="val" id="kZones">0</div></div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="actions">
+        <label class="btn primary">
+          📥 Importar Nómina (XLSX)
+          <input id="fileImport" type="file" accept=".xlsx,.xls" style="display:none">
+        </label>
+        <button class="btn" id="btnLoadSample">🧪 Cargar demo (25)</button>
+        <button class="btn" id="btnAutoAssign">🤖 Autoasignar por zona</button>
+        <button class="btn" id="btnExport">📤 Exportar Excel</button>
+        <button class="btn danger" id="btnReset">🧹 Reset local</button>
+      </div>
+
+      <div class="spacer"></div>
+      <div id="status" class="notice">Estado: listo.</div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <div class="grid">
+      <div class="card" style="grid-column: span 8;">
+        <div class="section-title">
+          <h2 id="asignar">🧑‍🎓 Asignación por estudiante</h2>
+          <div class="small">Buscar por nombre, RUN, domicilio, comuna o email.</div>
+        </div>
+
+        <div class="row">
+          <input class="input" id="q" placeholder="🔎 Buscar estudiante…">
+          <select class="input" id="filterBus" style="max-width:320px">
+            <option value="">🚌 Todos los buses</option>
+          </select>
+          <select class="input" id="filterZone" style="max-width:320px">
+            <option value="">🗺️ Todas las zonas</option>
+          </select>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div id="studentsGrid" class="grid"></div>
+        <div class="spacer"></div>
+        <div class="small" id="studentsFooter"></div>
+      </div>
+
+      <div class="card" style="grid-column: span 4;">
+        <div class="section-title">
+          <h2 id="buses">🚌 Buses</h2>
+          <div class="small">Catálogo editable</div>
+        </div>
+
+        <div class="small">Nombre</div>
+        <input class="input" id="busName" placeholder="🚌 Bus 03">
+        <div class="spacer"></div>
+
+        <div class="small">Recorrido</div>
+        <input class="input" id="busRoute" placeholder="Ej: Cato → Centro → San Nicolás">
+        <div class="spacer"></div>
+
+        <div class="small">Zonas (separadas por coma)</div>
+        <input class="input" id="busZones" placeholder="Chillán Centro, Cato / Camino a Cato">
+        <div class="spacer"></div>
+
+        <div class="small">Cupo (opcional)</div>
+        <input class="input" id="busCupo" type="number" min="0" placeholder="45">
+        <div class="spacer"></div>
+
+        <button class="btn primary" id="btnAddBus">➕ Agregar bus</button>
+        <div class="spacer"></div>
+
+        <table class="table" id="busTable">
+          <thead><tr><th>Bus</th><th>Zonas</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="grid-column: span 12;">
+        <div class="section-title">
+          <h2 id="zonas">🗺️ Zonas</h2>
+          <div class="small">Patrones para sugerir zona desde el domicilio</div>
+        </div>
+
+        <div class="row">
+          <div style="flex:1 1 220px">
+            <div class="small">Nombre de zona</div>
+            <input class="input" id="zoneName" placeholder="Ej: Sector Cato">
+          </div>
+          <div style="flex:2 1 420px">
+            <div class="small">Patrones (coma)</div>
+            <input class="input" id="zonePatterns" placeholder="cato, camino a cato, km">
+          </div>
+          <div style="flex:0 0 auto; align-self:flex-end">
+            <button class="btn primary" id="btnAddZone">➕ Agregar zona</button>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <table class="table" id="zoneTable">
+          <thead><tr><th>Zona</th><th>Patrones</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="grid-column: span 12;">
+        <div class="section-title">
+          <h2>👥 Usuarios (admin local)</h2>
+          <div class="small">Visible solo para admin. Se guarda en este PC.</div>
+        </div>
+
+        <div id="usersBlock" class="notice">Cargando…</div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.19.3/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
+  <script type="module" src="../assets/js/pages_dashboard.js"></script>
+  <script type="module">
+    import "../assets/js/layout.js";
+  </script>
+</body>
+</html>
